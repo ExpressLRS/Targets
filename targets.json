@@ -517,12 +517,12 @@
                 "lua_name": "BFPV P4 2.4G",
                 "layout_file": "Generic C3 2400 PWM.json",
                 "overlay": {
-                    "pwm_outputs": [9,10,20,21],
-                    "vbat_offset": 18,
-                    "vbat_scale": 1284,
+                    "pwm_outputs": [18,19,20,21],
+                    "vbat_offset": 0,
+                    "vbat_scale": 463,
                     "vbat_atten": 7,
-                    "i2c_scl": 19,
-                    "i2c_sda": 18
+                    "i2c_scl": 10,
+                    "i2c_sda": 9
                 },
                 "upload_methods": ["uart", "wifi", "betaflight"],
                 "min_version": "3.5.0",
