@@ -112,6 +112,7 @@ hardware_fields = {
     "pwm_outputs": FieldType.ARRAY,
     "pwm_out_only": FieldType.BOOL,
     "pwm_failsafe": FieldType.ARRAY,
+    "pwm_output_drive": FieldType.ARRAY,
     "vbat": FieldType.ADC,
     "vbat_cal_min": FieldType.INT,
     "vbat_cal_max": FieldType.INT,
@@ -182,6 +183,7 @@ field_groups = {
         [["misc_fan_pwm_freq"], ["misc_fan_pwm"], []],
         [["pwm_out_only"], ["pwm_outputs"], []],
         [["pwm_failsafe"], ["pwm_outputs"], []],
+        [["pwm_output_drive"], ["pwm_outputs"], []],
         [["vbat", "vbat_cal_min", "vbat_cal_max", "vbat_offset", "vbat_scale"], [], []],
         [["vsrc1", "vsrc1_cal_min", "vsrc1_cal_max", "vsrc1_offset", "vsrc1_scale"], [], []],
         [["vsrc2", "vsrc2_cal_min", "vsrc2_cal_max", "vsrc2_offset", "vsrc2_scale"], [], []],
@@ -430,6 +432,12 @@ def validate_pwm_outputs(target, layout):
             for value in layout['pwm_failsafe']:
                 if value < 476 or value > 2523:
                     had_error |= report_error('invalid_pwm_failsafe', f'device "{target}" pwm_failsafe values must be between 476 and 2523 inclusive')
+        if 'pwm_output_drive' in layout:
+            if len(layout['pwm_output_drive']) != len(layout['pwm_outputs']):
+                had_error |= report_error('invalid_pwm_output_drive', f'device "{target}" pwm_output_drive must have one value per pwm_outputs pin')
+            for value in layout['pwm_output_drive']:
+                if value not in (0, 1, 2):
+                    had_error |= report_error('invalid_pwm_output_drive', f'device "{target}" pwm_output_drive values must be 0 (direct), 1 (low-side N-channel MOSFET) or 2 (inverted)')
     return had_error
 
 
