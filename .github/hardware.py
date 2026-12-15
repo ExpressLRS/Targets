@@ -175,7 +175,7 @@ field_groups = {
         [["serial_rx", "serial_tx"], [], []],
         [["serial1_rx"], ["serial1_tx"], []],
         [["serial2_rx"], ["serial2_tx"], []],
-        [["power_min", "power_high", "power_max", "power_default", "power_control", "power_values"], [], []],
+        [["power_min", "power_max", "power_default", "power_control", "power_values"], [], []],
         [["debug_backpack_baud", "debug_backpack_rx", "debug_backpack_tx"], [], []],
         [["use_backpack"], ["debug_backpack_baud", "debug_backpack_rx", "debug_backpack_tx"], []],
         [["backpack_boot", "backpack_en"], ["use_backpack", "debug_backpack_baud", "debug_backpack_rx", "debug_backpack_tx"], []],
