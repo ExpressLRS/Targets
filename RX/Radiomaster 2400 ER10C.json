@@ -17,6 +17,7 @@
     "power_default":3,
     "power_control":0,
     "power_values":[-8,-4,-1,2],
+    "power_lna_gain":12,
     "led_rgb":38,
     "led_rgb_isgrb":true,
     "ledidx_rgb_status":[0],
