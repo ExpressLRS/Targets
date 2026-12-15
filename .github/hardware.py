@@ -233,7 +233,7 @@ allowable_duplicates = [
     ['screen_sda', 'screen_mosi', 'i2c_sda']
 ]
 allowable_pwm_shared = [
-    'serial_rx', 'serial_tx', 'serial1_rx', 'serial1_tx', 'serial2_rx', 'serial2_tx', 'i2c_scl', 'i2c_sda'
+    'serial_rx', 'serial_tx', 'serial1_rx', 'serial1_tx', 'serial2_rx', 'serial2_tx', 'i2c_scl', 'i2c_sda', 'button'
 ]
 
 used_pins = {}
