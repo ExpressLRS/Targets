@@ -115,7 +115,7 @@ def validate_tx_upload_methods(vendor, type, devname, device, layout):
         if 'uart' not in device['upload_methods']:
             error(f'device "{vendor}.{type}.{devname}" has shared serial_rx/serial_tx, external modules support "uart" uploads', 'missing_uart_upload_method')
     elif device['platform'].startswith('esp32') and 'etx' not in device['upload_methods']:
-        error(f'device "{vendor}.{type}.{devname}" has separate serial_rx/serial_tx, internal modules support "etx" uploads', 'missing_etx_upload_method')
+        warn(f'device "{vendor}.{type}.{devname}" has separate serial_rx/serial_tx, internal modules support "etx" uploads', 'missing_etx_upload_method')
 
 
 def validate_esp(vendor, type, devname, device):

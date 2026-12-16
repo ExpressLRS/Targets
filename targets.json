@@ -3637,6 +3637,15 @@
                 "min_version": "3.5.0",
                 "platform": "esp32",
                 "firmware": "Unified_ESP32_2400_TX"
+            },
+            "mt8": {
+                "product_name": "RadioMaster MT8 Internal 2.4GHz TX",
+                "lua_name": "RM MT8",
+                "layout_file": "Radiomaster MT8.json",
+                "upload_methods": ["uart", "wifi"],
+                "min_version": "3.6.0",
+                "platform": "esp32-c3",
+                "firmware": "Unified_ESP32C3_2400_TX"
             }
         },
         "rx_2400": {
@@ -3899,6 +3908,24 @@
                 "min_version": "3.5.0",
                 "platform": "esp32-c3",
                 "firmware": "Unified_ESP32C3_LR1121_RX"
+            },
+            "er4c":{
+                "product_name": "Radiomaster ER4C 2.4GHz RX",
+                "lua_name": "RM ER4C",
+                "layout_file": "Radiomaster 2400 ER4C.json",
+                "upload_methods": ["uart","wifi"],
+                "min_version": "3.3.0",
+                "platform": "esp32",
+                "firmware": "Unified_ESP32_2400_RX"
+            },
+            "er10c":{
+                "product_name": "Radiomaster ER10C 2.4GHz RX",
+                "lua_name": "RM ER10C V2",
+                "layout_file": "Radiomaster 2400 ER10C.json",
+                "upload_methods": ["uart","wifi"],
+                "min_version": "3.5.0",
+                "platform": "esp32-s3",
+                "firmware": "Unified_ESP32S3_2400_RX"
             }
         },
         "tx_dual": {
