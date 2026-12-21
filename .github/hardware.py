@@ -194,7 +194,7 @@ field_groups = {
         [["power_pdet", "power_pdet_intercept", "power_pdet_slope"], [], []],
         [["screen_sda"], ["screen_sck", "screen_type"], []],
         [["screen_cs", "screen_dc", "screen_mosi"], ["screen_type", "screen_sck", "screen_rst"], []],
-        [["vtx_amp_pwm", "vtx_amp_vpd", "vtx_amp_vref", "vtx_nss", "vtx_miso", "vtx_mosi", "vtx_sck", "vtx_amp_vpd_25mW", "vtx_amp_vpd_100mW"], [], []],
+        [["vtx_amp_pwm", "vtx_amp_vpd", "vtx_amp_vref", "vtx_nss", "vtx_miso", "vtx_mosi", "vtx_sck", "vtx_amp_vpd_25mW", "vtx_amp_vpd_100mW", "vtx_amp_pwm_25mW", "vtx_amp_pwm_100mW"], [], []],
         [["spi_miso", "spi_mosi", "spi_sck"], [], []],
         [["gyro_nss"], ["gyro_type", "spi_miso", "spi_mosi", "spi_sck"], []],
         [["gyro_scl", "gyro_sda"], ["gyro_type"], []]
@@ -235,6 +235,10 @@ allowable_duplicates = [
 allowable_pwm_shared = [
     'serial_rx', 'serial_tx', 'serial1_rx', 'serial1_tx', 'serial2_rx', 'serial2_tx', 'i2c_scl', 'i2c_sda', 'button'
 ]
+
+# Limits of the fixed size arrays in the firmware
+MAX_PWM_OUTPUTS = 16
+VTX_AMP_VALUES = 4
 
 used_pins = {}
 ignored_validations = set()
@@ -283,6 +287,8 @@ def validate(target, layout, device):
     had_error |= validate_joystick(target, layout)
     had_error |= validate_pwm_outputs(target, layout)
     had_error |= validate_vtx_amp_pwm(target, layout, device['platform'])
+    had_error |= validate_vtx_amp_values(target, layout)
+    had_error |= validate_fan_speeds(target, layout)
     return had_error
 
 
@@ -423,6 +429,8 @@ def validate_joystick(target, layout):
 def validate_pwm_outputs(target, layout):
     had_error = False
     if 'pwm_outputs' in layout:
+        if len(layout['pwm_outputs']) > MAX_PWM_OUTPUTS:
+            had_error |= report_error('invalid_pwm_outputs_length', f'device "{target}" pwm_outputs must not have more than {MAX_PWM_OUTPUTS} pins')
         for field in hardware_fields:
             if hardware_fields[field].value > FieldType.PIN.value and \
                     field in layout and \
@@ -441,6 +449,24 @@ def validate_pwm_outputs(target, layout):
             for value in layout['pwm_output_drive']:
                 if value not in (0, 1, 2):
                     had_error |= report_error('invalid_pwm_output_drive', f'device "{target}" pwm_output_drive values must be 0 (direct), 1 (low-side N-channel MOSFET) or 2 (inverted)')
+    return had_error
+
+
+def validate_vtx_amp_values(target, layout):
+    # The firmware reads one value per calibration frequency (5650, 5750, 5850, 5950) without checking the length
+    had_error = False
+    for field in ('vtx_amp_vpd_25mW', 'vtx_amp_vpd_100mW', 'vtx_amp_pwm_25mW', 'vtx_amp_pwm_100mW'):
+        if field in layout and len(layout[field]) != VTX_AMP_VALUES:
+            had_error |= report_error('invalid_vtx_amp_values_length', f'device "{target}" {field} must have {VTX_AMP_VALUES} values defined')
+    return had_error
+
+
+def validate_fan_speeds(target, layout):
+    # One fan speed per power level from power_min to power_max, the firmware uses a default for any that are missing
+    had_error = False
+    if 'misc_fan_speeds' in layout and 'power_min' in layout and 'power_max' in layout:
+        if layout['power_max'] - layout['power_min'] + 1 > len(layout['misc_fan_speeds']):
+            had_error |= report_error('invalid_misc_fan_speeds_length', f'device "{target}" misc_fan_speeds must have the correct number of entries to match all values from power_min to power_max')
     return had_error
 
 
